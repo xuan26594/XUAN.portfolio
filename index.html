@@ -440,28 +440,45 @@
       font-weight: 700;
     }
 
-    /* WORKFLOW */
+    /* PROFESSIONAL IT WORKFLOW */
     .workflow {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
 
     .step {
-      padding: 22px;
+      min-width: 0;
+      padding: 26px 25px;
       background: white;
       border: 1px solid var(--line);
-      border-radius: 15px;
+      border-radius: 17px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .step:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
     }
 
     .step span {
+      display: block;
       color: var(--pink);
+      font-size: 20px;
       font-weight: 700;
+      margin-bottom: 16px;
     }
 
     .step h3 {
-      font-size: 15px;
-      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
     }
 
     /* ACHIEVEMENTS */
@@ -642,9 +659,12 @@
 
       .skills-grid,
       .project-grid,
-      .workflow,
       .achievement-grid {
         grid-template-columns: 1fr;
+      }
+
+      .workflow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .section-title {
@@ -683,6 +703,10 @@
     }
 
     @media (max-width: 480px) {
+      .workflow {
+        grid-template-columns: 1fr;
+      }
+
       .nav-links {
         gap: 10px 14px;
         font-size: 12px;
@@ -790,7 +814,7 @@
         </button>
       </div>
 
-      <div class="timeline-detail show" id="journey-detail" aria-live="polite">
+<div class="timeline-detail show" id="journey-detail" aria-live="polite">
         <h3>Kiss Wedding Planner</h3>
         <p class="timeline-role">Wedding Planner Assistant · Contract · 01/2017 – 06/2017</p>
         <ul class="journey-tasks">
@@ -830,7 +854,7 @@
 
         <div class="skill-card">
           <h3>Documentation</h3>
-          <p>Technical documentation, user guides, system specifications and reporting.</p>
+          <p>Technical documentation, user guides, system specifications, and reporting.</p>
         </div>
 
         <div class="skill-card">
@@ -919,12 +943,41 @@
       <h2 class="section-title">How I Work</h2>
 
       <div class="workflow">
-        <div class="step"><span>01</span><h3>Understand Requirements</h3></div>
-        <div class="step"><span>02</span><h3>Analyze Business Process</h3></div>
-        <div class="step"><span>03</span><h3>Design System Solution</h3></div>
-        <div class="step"><span>04</span><h3>Map Data &amp; Integrate</h3></div>
-        <div class="step"><span>05</span><h3>Test &amp; Troubleshoot</h3></div>
-        <div class="step"><span>06</span><h3>Document &amp; Improve</h3></div>
+        <article class="step">
+          <span>01</span>
+          <h3>Understand Business &amp; Technical Requirements</h3>
+          <p>Clarify business needs, technical expectations, project scope, and integration objectives.</p>
+        </article>
+
+        <article class="step">
+          <span>02</span>
+          <h3>Analyze Product &amp; Data Structures</h3>
+          <p>Review product information, SKUs, attributes, category hierarchies, and data models.</p>
+        </article>
+
+        <article class="step">
+          <span>03</span>
+          <h3>Review API &amp; Integration Requirements</h3>
+          <p>Understand API specifications, webhook flows, data exchange methods, and system dependencies.</p>
+        </article>
+
+        <article class="step">
+          <span>04</span>
+          <h3>Data Mapping &amp; Synchronization</h3>
+          <p>Map fields between platforms, validate data formats, and support accurate data synchronization.</p>
+        </article>
+
+        <article class="step">
+          <span>05</span>
+          <h3>Testing &amp; Troubleshooting</h3>
+          <p>Verify integration results, investigate data discrepancies, and support issue resolution.</p>
+        </article>
+
+        <article class="step">
+          <span>06</span>
+          <h3>Documentation &amp; Optimization</h3>
+          <p>Maintain technical documentation and identify opportunities to improve integration workflows.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -939,37 +992,22 @@
       </p>
 
       <div class="achievement-grid">
-        <button class="achievement-card" type="button" data-image="assets/403217.pdf" data-caption="Achievement 01 – Professional Certificate">
-          <img src="images/achievement-1.jpg" alt="Retail Trainee 2 Certificate" loading="lazy">
+        <button class="achievement-card" type="button" data-image="assets/documents/403217.pdf" data-caption="Achievement 01 – Professional Certificate">
+          <img src="assets/images/achievement-1.jpg" alt="Retail Trainee 2 Certificate" loading="lazy">
           <span class="achievement-overlay">
             <strong>Achievement 01</strong>
             <span>Professional Certificate</span>
           </span>
         </button>
 
-        <button class="achievement-card" type="button" data-image="assets/Agile.pdf" data-caption="Achievement 02 – Course Completion">
-          <img src="images/achievement-2.jpg" alt="Agile Project Management" loading="lazy">
+        <button class="achievement-card" type="button" data-image="assets/documents/Agile.pdf" data-caption="Achievement 02 – Course Completion">
+          <img src="assets/images/achievement-2.jpg" alt="Agile Project Management" loading="lazy">
           <span class="achievement-overlay">
             <strong>Achievement 02</strong>
             <span>Course Completion</span>
           </span>
         </button>
 
-        <button class="achievement-card" type="button" data-image="images/achievement-3.jpg" data-caption="Achievement 03 – Project Achievement">
-          <img src="images/achievement-3.jpg" alt="Achievement 03 – Project Achievement" loading="lazy">
-          <span class="achievement-overlay">
-            <strong>Achievement 03</strong>
-            <span>Project Achievement</span>
-          </span>
-        </button>
-
-        <button class="achievement-card" type="button" data-image="images/achievement-4.jpg" data-caption="Achievement 04 – Personal Milestone">
-          <img src="images/achievement-4.jpg" alt="Achievement 04 – Personal Milestone" loading="lazy">
-          <span class="achievement-overlay">
-            <strong>Achievement 04</strong>
-            <span>Personal Milestone</span>
-          </span>
-        </button>
       </div>
     </div>
   </section>
