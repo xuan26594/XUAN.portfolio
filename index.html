@@ -1017,7 +1017,8 @@
         title: "Kiss Wedding Planner",
         role: "Wedding Planner Assistant · Contract · 01/2017 – 06/2017",
         tasks: [
-            "Arranged equipment and material rentals.",
+          "Confirmed availability and secured dates with vendors and venues.",
+          "Arranged equipment and material rentals.",
           "Assisted with event breakdown and putting everything away at the end of the day.",
           "Ensured the couple and bridal party felt comfortable and confident.",
           "Kept clients updated on the progress of their wedding planning.",
@@ -1029,94 +1030,104 @@
         title: "TIKI",
         role: "Content Editor · Full-time · 11/2018 – 05/2019",
         tasks: [
-          "Organized and maintained book categories on the Tiki Bookstore website, 
-          ensuring accurate product classification and a structured catalog to improve product discoverability and navigation.",
-          "Researched, read, and created engaging book reviews for Vietnamese publications, 
-          transforming literary insights into informative product content to support readers' purchasing decisions.",
-          "Reviewed and edited book-related content to ensure accuracy, readability, consistency, 
-          and alignment with the platform's editorial standards."
-          "Developed book introductions and editorial descriptions from Vietnamese book sketches and manuscripts (Morasse), 
-          highlighting key themes, value, and unique characteristics to strengthen product presentation and customer engagement."
+          "Organized and maintained book categories on the Tiki Bookstore website, ensuring accurate product classification and a structured catalog to improve product discoverability and navigation.",
+          "Researched, read, and created engaging book reviews for Vietnamese publications, transforming literary insights into informative product content to support readers' purchasing decisions.",
+          "Reviewed and edited book-related content to ensure accuracy, readability, consistency, and alignment with the platform's editorial standards.",
+          "Developed book introductions and editorial descriptions from Vietnamese book sketches and manuscripts (Morasse), highlighting key themes, value, and unique characteristics to strengthen product presentation and customer engagement."
         ]
       },
       {
         title: "Aeon Vietnam Co., Ltd",
         role: "Product and Assortment Planner · Full-time · 09/2019 – Present",
-        
-tasks: [
-  "Managed end-to-end product content operations for 30,000+ SKUs, researching and consolidating product information from brand suppliers and product documentation, including descriptions, specifications, images, and videos.",
-  "Standardized and transformed raw product data into structured, CMS-ready datasets using predefined templates, ensuring data accuracy, completeness, and consistency across the e-commerce ecosystem.",
-  "Managed product data mapping, formatting, validation, and bulk uploading through CMS and Middleware systems, supporting seamless product data integration and synchronization with the website.",
-  "Operated and maintained product catalogs across AEONESHOP, TikTok Shop, GrabFood, and ShopeeFood, ensuring consistent product information across multiple online sales channels.",
-  "Managed Product Catalog and Inventory data through Middleware tools, coordinating SKU creation, product launches, and data synchronization between internal systems and e-commerce platforms.",
-  "Performed product content quality control, validating product attributes, descriptions, pricing information, categories, and visual assets before publishing.",
-  "Managed product image and video assets, including resizing, retouching, and visual adjustments to meet platform specifications and maintain consistent product presentation.",
-  "Optimized product pages using SEO on-page standards, including keyword optimization, HTML structures, internal linking, and content quality improvements.",
-  "Configured product categories, landing pages, and promotional content based on business and merchandising requirements.",
-  "Prepared and executed test cases and UAT scenarios through Foxtrot, validating product and inventory functionality, particularly for New Store Opening deployments.",
-  "Used Periscope Data to monitor product information, retrieve product URL slugs, and support product data validation and operational reporting.",
-  "Collaborated with Product Owner (PO), technical teams, and business stakeholders to identify data discrepancies, troubleshoot system issues, and improve daily e-commerce operations."
-]
-
+        tasks: [
+          "Managed end-to-end product content operations for 30,000+ SKUs, researching and consolidating product information from brand suppliers and product documentation, including descriptions, specifications, images, and videos.",
+          "Standardized and transformed raw product data into structured, CMS-ready datasets using predefined templates, ensuring data accuracy, completeness, and consistency across the e-commerce ecosystem.",
+          "Managed product data mapping, formatting, validation, and bulk uploading through CMS and Middleware systems, supporting seamless product data integration and synchronization with the website.",
+          "Operated and maintained product catalogs across AEONESHOP, TikTok Shop, GrabFood, and ShopeeFood, ensuring consistent product information across multiple online sales channels.",
+          "Managed Product Catalog and Inventory data through Middleware tools, coordinating SKU creation, product launches, and data synchronization between internal systems and e-commerce platforms.",
+          "Performed product content quality control, validating product attributes, descriptions, pricing information, categories, and visual assets before publishing.",
+          "Managed product image and video assets, including resizing, retouching, and visual adjustments to meet platform specifications and maintain consistent product presentation.",
+          "Optimized product pages using SEO on-page standards, including keyword optimization, HTML structures, internal linking, and content quality improvements.",
+          "Configured product categories, landing pages, and promotional content based on business and merchandising requirements.",
+          "Prepared and executed test cases and UAT scenarios through Foxtrot, validating product and inventory functionality, particularly for New Store Opening deployments.",
+          "Used Periscope Data to monitor product information, retrieve product URL slugs, and support product data validation and operational reporting.",
+          "Collaborated with Product Owner (PO), technical teams, and business stakeholders to identify data discrepancies, troubleshoot system issues, and improve daily e-commerce operations."
+        ]
       }
     ];
 
     const timelineButtons = document.querySelectorAll(".timeline-item");
     const journeyDetail = document.getElementById("journey-detail");
 
+    function renderJourney(index) {
+      const selectedJourney = journeyData[index];
+      if (!selectedJourney || !journeyDetail) return;
+
+      timelineButtons.forEach((button) => {
+        const isActive = Number(button.dataset.journey) === index;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+
+      journeyDetail.classList.remove("show");
+
+      window.setTimeout(() => {
+        const taskItems = selectedJourney.tasks
+          .map((task) => `<li>${task}</li>`)
+          .join("");
+
+        journeyDetail.innerHTML = `
+          <h3>${selectedJourney.title}</h3>
+          <p class="timeline-role">${selectedJourney.role}</p>
+          <ul class="journey-tasks">${taskItems}</ul>
+        `;
+        journeyDetail.classList.add("show");
+      }, 90);
+    }
+
     timelineButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        const index = Number(button.dataset.journey);
-        const selectedJourney = journeyData[index];
-
-        timelineButtons.forEach((item) => {
-          const isActive = item === button;
-          item.classList.toggle("active", isActive);
-          item.setAttribute("aria-pressed", String(isActive));
-        });
-
-        journeyDetail.classList.remove("show");
-
-        window.setTimeout(() => {
-          const taskItems = selectedJourney.tasks
-            .map((task) => `<li>${task}</li>`)
-            .join("");
-
-          journeyDetail.innerHTML = `
-            <h3>${selectedJourney.title}</h3>
-            <p class="timeline-role">${selectedJourney.role}</p>
-            <ul class="journey-tasks">${taskItems}</ul>
-          `;
-          journeyDetail.classList.add("show");
-        }, 90);
+        renderJourney(Number(button.dataset.journey));
       });
     });
+
+    /* Keep the first career stage and its details synchronized on page load. */
+    renderJourney(0);
 
     /* ACHIEVEMENT IMAGE LIGHTBOX */
     const imageViewer = document.getElementById("imageViewer");
     const viewerImage = document.getElementById("viewerImage");
     const viewerCaption = document.getElementById("viewerCaption");
     const achievementCards = document.querySelectorAll(".achievement-card");
-
     let currentZoom = 1;
 
     function updateZoom() {
-      viewerImage.style.transform = `scale(${currentZoom})`;
+      if (viewerImage) {
+        viewerImage.style.transform = `scale(${currentZoom})`;
+      }
     }
 
     function openImage(imagePath, caption) {
+      if (!imageViewer || !viewerImage || !viewerCaption) return;
+
+      /* PDFs cannot be rendered inside an <img>; open those files separately. */
+      if (/\.pdf(?:$|[?#])/i.test(imagePath)) {
+        window.open(imagePath, "_blank", "noopener,noreferrer");
+        return;
+      }
+
       currentZoom = 1;
       viewerImage.src = imagePath;
       viewerImage.alt = caption;
       viewerCaption.textContent = caption;
       updateZoom();
-
       imageViewer.classList.add("show");
       document.body.classList.add("viewer-open");
-      document.getElementById("closeViewer").focus();
+      document.getElementById("closeViewer")?.focus();
     }
 
     function closeImage() {
+      if (!imageViewer || !viewerImage) return;
       imageViewer.classList.remove("show");
       document.body.classList.remove("viewer-open");
       viewerImage.src = "";
@@ -1129,26 +1140,24 @@ tasks: [
       });
     });
 
-    document.getElementById("zoomIn").addEventListener("click", () => {
+    document.getElementById("zoomIn")?.addEventListener("click", () => {
       currentZoom = Math.min(3, currentZoom + 0.2);
       updateZoom();
     });
 
-    document.getElementById("zoomOut").addEventListener("click", () => {
+    document.getElementById("zoomOut")?.addEventListener("click", () => {
       currentZoom = Math.max(0.5, currentZoom - 0.2);
       updateZoom();
     });
 
-    document.getElementById("closeViewer").addEventListener("click", closeImage);
+    document.getElementById("closeViewer")?.addEventListener("click", closeImage);
 
-    imageViewer.addEventListener("click", (event) => {
-      if (event.target === imageViewer) {
-        closeImage();
-      }
+    imageViewer?.addEventListener("click", (event) => {
+      if (event.target === imageViewer) closeImage();
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && imageViewer.classList.contains("show")) {
+      if (event.key === "Escape" && imageViewer?.classList.contains("show")) {
         closeImage();
       }
     });
